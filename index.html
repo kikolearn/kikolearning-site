@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiko Learning</title>
+<meta name="description" content="Kiko Learning makes classroom apps for teachers: Tikmark (AI marking of handwritten writing), Keytrails (GPS learning trails) and Talk Rounds (speed-speaking practice).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d9467a'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3Ek%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbf8f5;--fg:#1d1a22;--muted:#5d5866;--card:#ffffff;--line:#e8e1da;--accent:#d9467a;--accent-ink:#ffffff;--soft:#fbe7ef}
+@media (prefers-color-scheme:dark){:root{--bg:#17151b;--fg:#f1edf3;--muted:#b4adbb;--card:#211e27;--line:#332e3b;--accent:#f06a9b;--accent-ink:#17151b;--soft:#3a2330}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--fg);text-decoration:none}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:600}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.hero{padding:56px 0 40px}
+.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:0 0 18px;letter-spacing:-.02em;max-width:16ch}
+.hero p{font-size:19px;color:var(--muted);max-width:56ch;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;padding:30px 0 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.tag{display:inline-block;align-self:flex-start;background:var(--soft);color:var(--fg);font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:24px}
+.card p{margin:0 0 18px;color:var(--muted);flex:1}
+.card a{color:var(--accent);font-weight:600;text-decoration:none}
+.card a:hover{text-decoration:underline}
+.proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0;color:var(--muted)}
+.proof strong{color:var(--fg)}
+.contact{padding:50px 0}
+.contact h2{font-size:28px;margin:0 0 10px}
+.contact p{color:var(--muted);margin:0 0 22px;max-width:56ch}
+footer{padding:24px 0 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/"><span class="mark">k</span>Kiko Learning</a>
+    <a class="btn ghost" href="https://wa.me/447521176894">Contact</a>
+  </header>
+
+  <section class="hero">
+    <h1>Classroom apps that get students practising.</h1>
+    <p>Kiko Learning builds simple tools for teachers: faster marking, speaking practice that actually happens, and lessons that move outside the classroom. Each one works on the phones and tablets students already have.</p>
+    <div class="cta">
+      <a class="btn" href="https://wa.me/447521176894">Ask about a free school pilot</a>
+      <a class="btn ghost" href="#apps">See the apps</a>
+    </div>
+  </section>
+
+  <section class="apps" id="apps">
+    <article class="card">
+      <span class="tag">Marking</span>
+      <h2>Tikmark</h2>
+      <p>AI marking for handwritten work. Upload a class set of photos and get every mistake corrected, with CEFR levels or IELTS band scores and reports to share with students.</p>
+      <a href="https://tikmark.app">tikmark.app →</a>
+    </article>
+    <article class="card">
+      <span class="tag">Speaking</span>
+      <h2>Talk Rounds</h2>
+      <p>Speed-speaking practice. Students pair up on their phones, partners rotate every round, and each student gets a prompt at their own level.</p>
+      <a href="https://talkrounds.app">talkrounds.app →</a>
+    </article>
+    <article class="card">
+      <span class="tag">Out of class</span>
+      <h2>Keytrails</h2>
+      <p>GPS learning trails. Groups choose their own route, tasks unlock only at each place, and their photos, writing and interviews become a class slideshow.</p>
+      <a href="https://keytrails.com">keytrails.com →</a>
+    </article>
+  </section>
+
+  <section class="proof">
+    <strong>In real classrooms today.</strong> All three apps are used by several teachers and more than 30 students at a language school in Brighton, UK.
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Try it at your school</h2>
+    <p>We run free pilots with schools. Send a message on WhatsApp and we will set up a short demo for your teachers.</p>
+    <a class="btn" href="https://wa.me/447521176894">WhatsApp +44 7521 176894</a>
+  </section>
+
+  <footer>© 2026 Kiko Learning, a HaikuKiko project · Brighton, UK</footer>
+</div>
+</body>
+</html>
