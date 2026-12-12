@@ -3,8 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kiko Learning</title>
-<meta name="description" content="Kiko Learning makes classroom apps for teachers: Tikmark (AI marking of handwritten writing), Keytrails (GPS learning trails) and Talk Rounds (speed-speaking practice).">
+<title>Kiko Learning: classroom apps and an open-source MCP server</title>
+<meta name="description" content="Kiko Learning makes classroom apps for teachers: Tikmark (AI marking of handwritten writing), Keytrails (GPS learning trails) and Talk Rounds (speed-speaking practice). Their engine, kiko-server, is open source.">
+<link rel="canonical" href="https://kikolearning.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kikolearning.com/">
+<meta property="og:site_name" content="Kiko Learning">
+<meta property="og:title" content="Kiko Learning: classroom apps and an open-source MCP server">
+<meta property="og:description" content="Classroom apps for teachers, and kiko-server: the open-source engine that lets a teacher's AI assistant make quizzes, GPS walking tours and marked writing.">
+<meta property="og:image" content="https://kikolearning.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kiko Learning: classroom apps and an open-source MCP server">
+<meta name="twitter:description" content="Classroom apps for teachers, and the open-source engine behind them.">
+<meta name="twitter:image" content="https://kikolearning.com/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://kikolearning.com/#org","name":"Kiko Learning","url":"https://kikolearning.com/","email":"hello@kikolearning.com","sameAs":["https://github.com/kikolearn"],"founder":{"@id":"https://kikolearning.com/#gregory"}},
+{"@type":"Person","@id":"https://kikolearning.com/#gregory","name":"Gregory Ball","jobTitle":"Backend developer","sameAs":["https://www.linkedin.com/in/greg-ball-484940279","https://github.com/kikolearn"],"url":"https://kikolearning.com/cv/","worksFor":{"@id":"https://kikolearning.com/#org"}},
+{"@type":"SoftwareApplication","name":"Tikmark","url":"https://tikmark.app","applicationCategory":"EducationalApplication","publisher":{"@id":"https://kikolearning.com/#org"}},
+{"@type":"SoftwareApplication","name":"Talk Rounds","url":"https://talkrounds.app","applicationCategory":"EducationalApplication","publisher":{"@id":"https://kikolearning.com/#org"}},
+{"@type":"SoftwareApplication","name":"Keytrails","url":"https://keytrails.com","applicationCategory":"EducationalApplication","publisher":{"@id":"https://kikolearning.com/#org"}},
+{"@type":"SoftwareSourceCode","name":"kiko-server","codeRepository":"https://github.com/kikolearn/kiko-server","programmingLanguage":"Go","license":"https://www.gnu.org/licenses/agpl-3.0.html","author":{"@id":"https://kikolearning.com/#org"}}
+]}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d9467a'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3Ek%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#fbf8f5;--fg:#1d1a22;--muted:#5d5866;--card:#ffffff;--line:#e8e1da;--accent:#d9467a;--accent-ink:#ffffff;--soft:#fbe7ef}
@@ -34,13 +57,41 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .contact h2{font-size:28px;margin:0 0 10px}
 .contact p{color:var(--muted);margin:0 0 22px;max-width:56ch}
 footer{padding:24px 0 40px;color:var(--muted);font-size:14px}
+.nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:999px}
+.nav a:hover{color:var(--fg);background:var(--soft)}
+.section{padding:50px 0;border-top:1px solid var(--line)}
+.section h2{font-size:28px;margin:0 0 10px}
+.section .lead{color:var(--muted);margin:0 0 22px;max-width:60ch}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px;padding:0;list-style:none}
+.badges li{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.badges a{color:var(--fg);text-decoration:none}
+.badges a:hover{text-decoration:underline}
+.note{color:var(--muted);font-size:14px;margin:14px 0 0}
+.built{padding:34px 0;border-top:1px solid var(--line);color:var(--muted)}
+.built p{margin:0 0 10px}
+.built ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.built a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line)}
+.built a:hover{color:var(--accent);border-color:var(--accent)}
+.about{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:start}
+.photo{width:140px;height:140px;border-radius:50%;object-fit:cover;background:var(--soft);display:grid;place-items:center;font-size:44px;font-weight:800;color:var(--accent)}
+.about p{color:var(--muted);margin:0 0 14px;max-width:60ch}
+@media (max-width:600px){.about{grid-template-columns:1fr}.nav a{padding:6px 8px;font-size:15px}header{flex-wrap:wrap;gap:10px}}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--muted)}
+footer nav{display:flex;gap:16px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <a class="logo" href="/"><span class="mark">k</span>Kiko Learning</a>
-    <a class="btn ghost" href="https://wa.me/447521176894">Contact</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#apps">Apps</a>
+      <a href="#open-source">Open source</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
   <section class="hero">
@@ -77,13 +128,87 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px}
     <strong>In real classrooms today.</strong> All three apps are used by several teachers and more than 30 students at a language school in Brighton, UK.
   </section>
 
-  <section class="contact" id="contact">
-    <h2>Try it at your school</h2>
-    <p>We run free pilots with schools. Send a message on WhatsApp and we will set up a short demo for your teachers.</p>
-    <a class="btn" href="https://wa.me/447521176894">WhatsApp +44 7521 176894</a>
+  <section class="section" id="open-source">
+    <span class="tag">Open source</span>
+    <h2>The engine behind the apps</h2>
+    <p class="lead">kiko-server is the open-source Go server behind our apps. A teacher, or their AI assistant (Claude, ChatGPT), uses it to make grammar quizzes, GPS walking tours and marked writing; students play in the browser with no account. Self-host it free, or use our hosted apps.</p>
+    <ul class="badges">
+      <li><a href="https://registry.modelcontextprotocol.io/">Listed in the official MCP Registry</a></li>
+      <li><a href="https://glama.ai/mcp/servers/kikolearn/kiko-server">Listed on Glama</a></li>
+      <li><a href="https://github.com/kikolearn/kiko-server/blob/main/LICENSE">AGPL-3.0</a></li>
+      <li>Runs with one Docker command</li>
+    </ul>
+    <div class="cta">
+      <a class="btn" href="https://kiko-demo-app76335lq-ew.a.run.app/teach">Try the live demo</a>
+      <a class="btn ghost" href="https://github.com/kikolearn/kiko-server">View on GitHub</a>
+      <a class="btn ghost" href="https://github.com/kikolearn/kiko-server#readme">Quick start</a>
+      <a class="btn ghost" href="https://github.com/kikolearn/kiko-server/blob/main/docs/architecture.md">Architecture</a>
+    </div>
+    <p class="note">The demo is free to try and resets every night. Building your own client? See the <a href="https://github.com/kikolearn/kiko-server/tree/main/examples/lesson-prep-agent" style="color:var(--accent)">lesson-prep agent example</a>.</p>
   </section>
 
-  <footer>© 2026 Kiko Learning, a HaikuKiko project · Brighton, UK</footer>
+  <section class="built" aria-label="Built with">
+    <p><strong style="color:var(--fg)">Built with.</strong> Kiko stands on these open-source projects. Thank you.</p>
+    <ul>
+      <li><a href="https://go.dev">Go</a></li>
+      <li><a href="https://github.com/modelcontextprotocol/go-sdk">MCP Go SDK</a></li>
+      <li><a href="https://supabase.com">Supabase (Postgres)</a></li>
+      <li><a href="https://templ.guide">templ</a></li>
+      <li><a href="https://htmx.org">htmx</a></li>
+      <li><a href="https://leafletjs.com">Leaflet</a> + <a href="https://www.openstreetmap.org">OpenStreetMap</a></li>
+      <li><a href="https://opentelemetry.io">OpenTelemetry</a></li>
+      <li><a href="https://langfuse.com">Langfuse</a></li>
+      <li><a href="https://docs.claude.com">Claude API</a></li>
+      <li><a href="https://www.docker.com">Docker</a></li>
+      <li><a href="https://goreleaser.com">GoReleaser</a></li>
+      <li><a href="https://golangci-lint.run">golangci-lint</a></li>
+      <li><a href="https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck">govulncheck</a></li>
+      <li><a href="https://go.dev/doc/security/fuzz/">Go fuzzing</a></li>
+      <li><a href="https://testcontainers.com">Testcontainers</a></li>
+      <li><a href="https://github.com/stoplightio/spectral">Spectral</a></li>
+    </ul>
+  </section>
+
+  <section class="section" id="about">
+    <h2>About me</h2>
+    <div class="about">
+      <!-- Photo on hold: Gregory decides first whether a face photo goes on this site. Initial only for now. -->
+      <div class="photo" aria-hidden="true">G</div>
+      <div>
+        <p>I'm an engineer, a world traveler, I love new cultures and places, and I'm teaching English in a top UK English language school in Brighton right now.</p>
+        <p>I'm building because running activities and managing the classroom took too much of my time, and I've automated a lot of speaking activities. Everybody has fun, and I can do the part that really matters, the teaching.</p>
+        <p>The name Kiko comes from the Zen poet Bashō. It describes a journey you capture in prose and poetry. And that's the way I think people learn. It's a journey.</p>
+        <p>I collaborate with Claude on the design. A lot of back and forth and reviews. Claude puts out a version, we review, check, test, go again. So we're prototyping together. It's open source because I think this is a revolutionary step which I want to share with others. And together we can change education.</p>
+        <p>If you find this site, take a look around, try out the tools, use them in your classroom if you like, and always feel free to <a href="mailto:hello@kikolearning.com" style="color:var(--accent)">email me</a>. I'd love to hear about your experiences with Kiko Learning.</p>
+        <div class="cta">
+          <a class="btn ghost" href="/cv/">CV</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/greg-ball-484940279">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/kikolearn">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Try it at your school</h2>
+    <p>We run free pilots with schools. Send an email or a WhatsApp message and we will set up a short demo for your teachers.</p>
+    <div class="cta">
+      <a class="btn" href="mailto:hello@kikolearning.com">hello@kikolearning.com</a>
+      <a class="btn ghost" href="https://wa.me/447521176894">WhatsApp +44 7521 176894</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Kiko Learning, a HaikuKiko project · Brighton, UK</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/kikolearn">GitHub</a>
+      <a href="https://www.linkedin.com/in/greg-ball-484940279">LinkedIn</a>
+      <a href="mailto:hello@kikolearning.com">hello@kikolearning.com</a>
+    </nav>
+  </footer>
 </div>
+<!-- Cloudflare Web Analytics: add once Gregory has the site token from Cloudflare.
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "TOKEN"}'></script>
+-->
 </body>
 </html>
