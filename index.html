@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiko Learning: classroom apps and an open-source MCP server</title>
-<meta name="description" content="Kiko Learning makes classroom apps for teachers: Tikmark (AI marking of handwritten writing), Keytrails (GPS learning trails) and Talk Rounds (speed-speaking practice). Their engine, kiko-server, is open source.">
+<meta name="description" content="Kiko Learning makes classroom apps for teachers: Tikmark (AI marking of handwritten writing), Kiko Trails (GPS learning trails) and Talk Rounds (speed-speaking practice). Their engine, kiko-server, is open source.">
 <link rel="canonical" href="https://kikolearning.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kikolearning.com/">
@@ -24,7 +24,7 @@
 {"@type":"Person","@id":"https://kikolearning.com/#gregory","name":"Gregory Ball","jobTitle":"Backend developer","sameAs":["https://www.linkedin.com/in/greg-ball-484940279","https://github.com/kikolearn"],"url":"https://kikolearning.com/cv/","worksFor":{"@id":"https://kikolearning.com/#org"}},
 {"@type":"SoftwareApplication","name":"Tikmark","url":"https://tikmark.app","applicationCategory":"EducationalApplication","publisher":{"@id":"https://kikolearning.com/#org"}},
 {"@type":"SoftwareApplication","name":"Talk Rounds","url":"https://talkrounds.app","applicationCategory":"EducationalApplication","publisher":{"@id":"https://kikolearning.com/#org"}},
-{"@type":"SoftwareApplication","name":"Keytrails","url":"https://keytrails.com","applicationCategory":"EducationalApplication","publisher":{"@id":"https://kikolearning.com/#org"}},
+{"@type":"SoftwareApplication","name":"Kiko Trails","url":"https://kikotrails.app","applicationCategory":"EducationalApplication","publisher":{"@id":"https://kikolearning.com/#org"}},
 {"@type":"SoftwareSourceCode","name":"kiko-server","codeRepository":"https://github.com/kikolearn/kiko-server","programmingLanguage":"Go","license":"https://www.gnu.org/licenses/agpl-3.0.html","author":{"@id":"https://kikolearning.com/#org"}}
 ]}
 </script>
@@ -80,6 +80,17 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 footer a{color:var(--muted)}
 footer nav{display:flex;gap:16px}
+.howtos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px}
+.howto{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.howto h3{margin:0 0 10px;font-size:20px}
+.howto video{width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#000;display:block}
+.howto details{margin-top:10px;color:var(--muted);font-size:15px}
+.howto summary{cursor:pointer;font-weight:600;color:var(--fg)}
+.howto ol{margin:8px 0 0;padding-left:22px}
+.addr-label{margin:0 0 8px}
+.copy-box{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.copy-box code{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px}
+.copy-box .btn{border:0;cursor:pointer;font:inherit;font-weight:600;padding:8px 16px}
 </style>
 </head>
 <body>
@@ -88,6 +99,7 @@ footer nav{display:flex;gap:16px}
     <a class="logo" href="/"><span class="mark">k</span>Kiko Learning</a>
     <nav class="nav" aria-label="Sections">
       <a href="#apps">Apps</a>
+      <a href="#add-kiko">Add to your AI</a>
       <a href="#open-source">Open source</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -118,9 +130,9 @@ footer nav{display:flex;gap:16px}
     </article>
     <article class="card">
       <span class="tag">Out of class</span>
-      <h2>Keytrails</h2>
+      <h2>Kiko Trails</h2>
       <p>GPS learning trails. Groups choose their own route, tasks unlock only at each place, and their photos, writing and interviews become a class slideshow.</p>
-      <a href="https://keytrails.com">keytrails.com →</a>
+      <a href="https://kikotrails.app">kikotrails.app →</a>
     </article>
   </section>
 
@@ -145,6 +157,36 @@ footer nav{display:flex;gap:16px}
       <a class="btn ghost" href="https://github.com/kikolearn/kiko-server/blob/main/docs/architecture.md">Architecture</a>
     </div>
     <p class="note">The demo is free to try and resets every night. Building your own client? See the <a href="https://github.com/kikolearn/kiko-server/tree/main/examples/lesson-prep-agent" style="color:var(--accent)">lesson-prep agent example</a>.</p>
+  </section>
+
+  <section class="section" id="add-kiko">
+    <span class="tag">Set up in a minute</span>
+    <h2>Add Kiko to your AI assistant: works with ChatGPT, Gemini, Claude and Mistral</h2>
+    <p class="lead">Add Kiko once, then ask your assistant for a quiz, a walking tour or conversation questions. Start each request with “Use Kiko to …”. Every video is silent; the steps are written on screen and below.</p>
+    <p class="addr-label"><strong>The Kiko address to paste</strong> (use the one your school gave you, if it gave you one)</p>
+    <div class="copy-box"><code id="kiko-address">https://kiko-mcp-go-945275122748.europe-west1.run.app/mcp</code><button type="button" class="btn" data-copy-from="kiko-address">Copy</button></div>
+    <div class="howtos">
+      <figure class="howto">
+        <h3>ChatGPT</h3>
+        <video controls muted playsinline preload="none" poster="/videos/add-kiko-chatgpt-poster.jpg" aria-label="Silent video: adding Kiko to ChatGPT, step by step"><source src="/videos/add-kiko-chatgpt.mp4" type="video/mp4"></video>
+        <details><summary>Written steps</summary><ol><li>Open ChatGPT and sign in.</li><li>Click Plugins in the left menu.</li><li>Click Add, top right.</li><li>Choose Add custom MCP server.</li><li>A form opens. You only need two boxes.</li><li>Type the name: Kiko Learning.</li><li>Paste the Kiko address your school gave you.</li><li>Scroll down and tick “I understand and want to continue”.</li><li>Click Create as a plugin.</li><li>Click Continue to Kiko Learning.</li><li>Sign in to Kiko if asked, then click Allow.</li><li>Connected. Kiko Learning is ready to use.</li></ol></details>
+      </figure>
+      <figure class="howto">
+        <h3>Gemini</h3>
+        <video controls muted playsinline preload="none" poster="/videos/add-kiko-gemini-poster.jpg" aria-label="Silent video: adding Kiko to Gemini, step by step"><source src="/videos/add-kiko-gemini.mp4" type="video/mp4"></video>
+        <details><summary>Written steps</summary><ol><li>Open Gemini and sign in.</li><li>Click Customize in the left menu.</li><li>Open the Connectors tab.</li><li>Click Custom, top right.</li><li>Paste the Kiko address your school gave you.</li><li>Click Next.</li><li>Gemini explains what the connection can do. Scroll down.</li><li>Tick the box, then click Connect.</li><li>Google asks once more. Click Agree and continue.</li><li>Sign in to Kiko if asked, then click Allow.</li><li>Name it Kiko Learning.</li><li>Click Connect to finish.</li></ol></details>
+      </figure>
+      <figure class="howto">
+        <h3>Claude</h3>
+        <video controls muted playsinline preload="none" poster="/videos/add-kiko-claude-poster.jpg" aria-label="Silent video: adding Kiko to Claude, step by step"><source src="/videos/add-kiko-claude.mp4" type="video/mp4"></video>
+        <details><summary>Written steps</summary><ol><li>Open Claude and click Plugins in the left menu.</li><li>Click Add, then Add custom connector.</li><li>Paste the Kiko address your school gave you.</li><li>Click Continue.</li><li>Claude fills in the name for you.</li><li>Click Add.</li><li>Sign in to Kiko if asked, then click Allow.</li><li>Connected. Kiko is ready to use.</li></ol></details>
+      </figure>
+      <figure class="howto">
+        <h3>Mistral</h3>
+        <video controls muted playsinline preload="none" poster="/videos/add-kiko-mistral-poster.jpg" aria-label="Silent video: adding Kiko to Mistral, step by step"><source src="/videos/add-kiko-mistral.mp4" type="video/mp4"></video>
+        <details><summary>Written steps</summary><ol><li>Open Mistral and sign in.</li><li>Click Context in the left menu.</li><li>Under Context, choose Connectors.</li><li>Click New connector, top right.</li><li>Choose Add custom connector.</li><li>Paste the Kiko address your school gave you.</li><li>Change the title to Kiko.</li><li>Click Add connector.</li><li>Sign in to Kiko if asked, then click Allow.</li><li>Connection successful. Kiko is ready to use.</li></ol></details>
+      </figure>
+    </div>
   </section>
 
   <section class="built" aria-label="Built with">
@@ -210,5 +252,9 @@ footer nav{display:flex;gap:16px}
 <!-- Cloudflare Web Analytics: add once Gregory has the site token from Cloudflare.
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "TOKEN"}'></script>
 -->
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('[data-copy-from]');if(!b)return;var t=document.getElementById(b.getAttribute('data-copy-from')).textContent;
+navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent='Copied ✓';setTimeout(function(){b.textContent=o},1500)});});
+</script>
 </body>
 </html>
