@@ -45,12 +45,22 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px}
 <h1>Greg Ball</h1>
 <p><strong>AI-native software engineer | I direct coding agents (Claude Code) to ship reviewed, tested backends | Go and TypeScript MCP servers, Postgres, CI/CD</strong></p>
 <p>Brighton, UK · hello@kikolearning.com ·
-<a href="https://www.linkedin.com/in/greg-ball-484940279">LinkedIn</a> · <a href="https://github.com/kikolearn">GitHub</a></p>
+<a href="https://www.linkedin.com/in/gregball-ai">LinkedIn</a> · <a href="https://github.com/kikolearn">GitHub</a></p>
 <p>I'm an AI-native engineer: I design the architecture, direct coding agents such as Claude Code
 to write the code, and put every change through review, automated tests and CI gates before it
 ships. Behind that are 20+ years of Java, SQL and deployment work, so I know what good looks like
 when I review. Also a technical trainer and English teacher, which is where Kiko
 Learning comes from.</p>
+<h2>How I work</h2>
+<ul>
+<li><strong>A role-based agent team.</strong> I run Claude Code agents in set roles (builder, tester, coordinator). I am the architect: I set the architecture and the acceptance criteria, and the agents hand work to each other through a shared handovers repo.</li>
+<li><strong>Design reviews and code reviews.</strong> I review the design with the agent before it builds, and review the code after, so I can explain and defend every part of the system.</li>
+<li><strong>Every change behind tests and CI gates.</strong> Nothing ships on trust: contract tests, real-database integration tests, security scans and migration tests must pass before a merge.</li>
+<li><strong>Security reviews before launch.</strong> I review my own APIs for security before real users touch them (row-level security, database privileges, auth, rate limits). One review found a high-severity database permission mistake, fixed before launch; each security fix is proved by a test that failed first.</li>
+<li><strong>Load testing before launch.</strong> I load-test with the agents and fix what breaks: one test found a polling overload, and after the fix 50 phones ran in one live session with 0.3 s updates and no errors.</li>
+<li><strong>Agentic user testing before real users.</strong> AI agents playing teacher personas walk through the apps before live class trials, so class time goes on what only people can judge.</li>
+</ul>
+<p>The Kiko Learning projects below show this method in use.</p>
 <h2>Skills</h2>
 <ul>
 <li><strong>Back end and data:</strong> Go, TypeScript, Java and J2EE, Spring Boot, Hibernate, REST/JSON API
